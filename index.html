@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="소개, 프로젝트와 연락처를 담은 개인 포트폴리오입니다.">
+  <title>Portfolio | 개인 포트폴리오</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+  <header class="site-header">
+    <a class="wordmark" href="#cover" aria-label="포트폴리오 처음으로">PORTFOLIO</a>
+    <nav aria-label="섹션 이동">
+      <a href="#cover" aria-current="location">Cover</a>
+      <a href="#about">About Me</a>
+      <a href="#projects">Projects</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Cover: 텍스트 기반 메인 화면 -->
+    <section id="cover" class="section cover" aria-labelledby="cover-title">
+      <p class="cover-edition">2026 PORTFOLIO</p>
+      <div class="cover-heading">
+        <h1 id="cover-title">UI/UX PORTFOLIO</h1>
+        <p class="cover-byline">Minhee kim / Web designer</p>
+      </div>
+    </section>
+
+    <!-- About Me: 제공된 시안의 사진과 아이콘은 원본 PNG에서 CSS로 표시합니다. -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="container">
+        <p class="eyebrow">02 / About Me</p>
+        <h2 id="about-title">About Me</h2>
+        <div class="about-grid">
+          <div class="about-photo">
+            <picture>
+              <source media="(min-width: 761px)" srcset="./프로필.png">
+            <img src="./프로필.png" alt="김민희 프로필 사진" width="1440" height="1024" loading="lazy">
+            </picture>
+          </div>
+          <div class="about-content">
+            <div class="about-intro">
+              <h3>김민희</h3>
+              <p class="about-description"><span class="about-paragraph">안녕하세요. UI/UX 디자인에 관심을 가지고<br>
+                다양한 디자인 작업과 웹사이트 제작을 경험했습니다.</span>
+                <span class="about-paragraph">디자인을 통해 다양한 아이디어를 표현하고,<br>
+                새로운 작업에 도전하는 것을 좋아합니다.</span>
+                <span class="about-paragraph">앞으로도 꾸준히 배우고 성장하겠습니다.</span></p>
+            </div>
+          </div>
+        </div>
+            <div class="about-details">
+              <section class="about-detail" aria-labelledby="about-education-title">
+                <h3 id="about-education-title">Education</h3>
+                <p>Faith International University 교육학과 수료 2023.04-2026.03</p>
+                <p>UI/UX 과정 2026.06 ~ 2026.11</p>
+              </section>
+              <section class="about-detail" aria-labelledby="about-skills-title">
+                <h3 id="about-skills-title">Skills</h3>
+                <div class="about-desktop-skills" aria-label="Skills">
+                  <span class="about-skill about-skill-photoshop" role="img" aria-label="Adobe Photoshop"></span>
+                  <span class="about-skill about-skill-illustrator" role="img" aria-label="Adobe Illustrator"></span>
+                  <span class="about-skill about-skill-figma" role="img" aria-label="Figma"></span>
+                  <span class="about-skill about-skill-jquery" role="img" aria-label="jQuery"></span>
+                </div>
+              </section>
+              <section class="about-detail" aria-labelledby="about-contact-title">
+                <h3 id="about-contact-title">Contact</h3>
+                <a class="about-email" href="mailto:peacekim0903@gmail.com"><svg class="about-email-icon" viewBox="0 0 34 28" fill="none" aria-hidden="true" focusable="false"><rect x="2" y="3" width="30" height="22" rx="1" stroke="currentColor" stroke-width="3"/><path d="m3 5 14 10L31 5" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>peacekim0903@gmail.com</a>
+              </section>
+            </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section" aria-label="Projects">
+      <div class="container">
+        <img class="projects-preview" src="../메인화면.png" alt="몽글몽글 디저트 웹사이트 메인 화면" width="1440" height="1024" loading="lazy">
+      </div>
+      <article class="mongle-project" aria-label="몽글몽글 디저트 웹사이트">
+        <header class="mongle-header">
+          <a class="mongle-logo" href="#mongle-home" aria-label="몽글몽글 디저트 메인화면">몽글몽글 디저트</a>
+          <nav class="mongle-nav" aria-label="몽글몽글 디저트 메뉴">
+            <button class="mongle-nav-trigger" type="button" data-screen="#mongle-brand">브랜드</button>
+            <button class="mongle-nav-trigger" type="button" data-screen="#mongle-menu">메뉴</button>
+            <button class="mongle-nav-trigger" type="button" data-screen="#mongle-event">이벤트</button>
+          </nav>
+          <div class="mongle-dropdown">
+            <a class="mongle-submenu-label" href="#mongle-brand">스토리</a>
+            <a class="mongle-submenu-label" href="#mongle-menu">메뉴소개</a>
+            <a class="mongle-submenu-label" href="#mongle-event">이벤트</a>
+          </div>
+        </header>
+        <div class="mongle-pages">
+        <div id="mongle-home" class="mongle-page mongle-page-hero" tabindex="-1">
+        <section class="mongle-hero" aria-labelledby="mongle-title">
+          <div class="mongle-foods" role="img" aria-label="밤케이크, 아이스 커피, 오리지널 휘낭시에와 초콜릿 휘낭시에"></div>
+          <h3 id="mongle-title">맛있는 디저트와<br>커피와 함께 드셔보세요!</h3>
+        </section>
+        </div>
+        <div class="mongle-page">
+        <section class="mongle-signature" aria-labelledby="signature-title">
+          <h3 id="signature-title">Signature menu</h3>
+          <div class="signature-grid">
+            <article class="signature-item">
+              <div class="signature-photo signature-chestnut" role="img" aria-label="밤케이크"></div>
+              <h4>밤케이크</h4>
+              <p>고소한 밤 크림과 촉촉한 시트가<br>조화로운, 가을의 깊은 풍미를 담은 밤케이크</p>
+            </article>
+            <article class="signature-item">
+              <div class="signature-photo signature-tart" role="img" aria-label="에그타르트"></div>
+              <h4>에그타르트</h4>
+              <p>바삭한 타르트 속에 부드러운 커스터드 크림</p>
+            </article>
+            <article class="signature-item">
+              <div class="signature-photo signature-scone" role="img" aria-label="버터잼스콘"></div>
+              <h4>버터잼스콘</h4>
+              <p>고소한 버터의 풍미가 느껴지는 스콘에 달콤한 버터 딸기잼</p>
+            </article>
+          </div>
+        </section>
+        </div>
+        <section id="mongle-brand" class="mongle-page mongle-brand" aria-labelledby="mongle-brand-heading" tabindex="-1">
+          <h3 id="mongle-brand-heading">Brand story</h3>
+          <img class="mongle-brand-photo" src="./mongle-dessert-store.png" alt="몽글몽글 디저트 매장 외관" loading="lazy">
+          <div class="mongle-brand-copy">
+            <h3 id="mongle-brand-title">매일 아침 구워내는<br>따스한 달콤함</h3>
+            <p>몽글몽글 디저트는 엄선된 고메 버터와 신선한 제철 과일만을 사용하여<br>매일 아침 정성스럽게 만듭니다.</p>
+            <p>바쁜 일상 속, 작은 달콤함이 전하는 따스한 위로를 느껴보세요.</p>
+          </div>
+        </section>
+        <section id="mongle-menu" class="mongle-page mongle-menu" aria-label="메뉴 소개" tabindex="-1" hidden>
+          <div class="mongle-menu-desserts">
+            <h3>Dessert</h3>
+            <div class="mongle-dessert-grid">
+              <article class="mongle-menu-item"><h4>오리지널 휘낭시에</h4><div class="mongle-menu-photo" style="--photo-x: 3.333333%; --photo-y: 53.317536%" role="img" aria-label="오리지널 휘낭시에"></div></article>
+              <article class="mongle-menu-item"><h4>버터 크로아상</h4><div class="mongle-menu-photo" style="--photo-x: 25%; --photo-y: 53.317536%" role="img" aria-label="버터 크로아상"></div></article>
+              <article class="mongle-menu-item"><h4>버터 스콘</h4><div class="mongle-menu-photo" style="--photo-x: 45%; --photo-y: 53.317536%" role="img" aria-label="버터 스콘"></div></article>
+              <article class="mongle-menu-item"><h4>초코케이크</h4><div class="mongle-menu-photo" style="--photo-x: 64.166667%; --photo-y: 53.317536%" role="img" aria-label="초코케이크"></div></article>
+              <article class="mongle-menu-item"><h4>피스타치오</h4><div class="mongle-menu-photo" style="--photo-x: 5%; --photo-y: 82.938389%" role="img" aria-label="피스타치오"></div></article>
+              <article class="mongle-menu-item"><h4>초코 크로아상</h4><div class="mongle-menu-photo" style="--photo-x: 27.5%; --photo-y: 82.938389%" role="img" aria-label="초코 크로아상"></div></article>
+              <article class="mongle-menu-item"><h4>버터 딸기잼 스콘</h4><div class="mongle-menu-photo" style="--photo-x: 46.666667%; --photo-y: 82.938389%" role="img" aria-label="버터 딸기잼 스콘"></div></article>
+              <article class="mongle-menu-item"><h4>밤케이크</h4><div class="mongle-menu-photo" style="--photo-x: 64.166667%; --photo-y: 82.938389%" role="img" aria-label="밤케이크"></div></article>
+            </div>
+          </div>
+          <div class="mongle-menu-coffee">
+            <h3>Coffee</h3>
+            <div class="mongle-coffee-grid">
+              <article class="mongle-menu-item"><h4>아메리카노</h4><div class="mongle-menu-photo" style="--photo-x: 89.285714%; --photo-y: 49.744898%" role="img" aria-label="아메리카노"></div></article>
+              <article class="mongle-menu-item"><h4>카페 라떼</h4><div class="mongle-menu-photo" style="--photo-x: 89.285714%; --photo-y: 88.010204%" role="img" aria-label="카페 라떼"></div></article>
+            </div>
+          </div>
+        </section>
+        <section id="mongle-event" class="mongle-page mongle-event" aria-label="Season special 이벤트" tabindex="-1" hidden>
+          <div class="mongle-event-art">
+            <img class="mongle-event-body" src="./이벤트.png" width="1440" height="1024" alt="Season special. 에그타르트와 아이스 아메리카노. 대표 디저트 구매 시 아이스아메리카노 2,000원 할인.">
+            <img class="mongle-event-products" src="./이벤트.png" width="1440" height="1024" alt="" aria-hidden="true">
+            <img class="mongle-event-heading" src="./이벤트.png" width="1440" height="1024" alt="" aria-hidden="true">
+          </div>
+        </section>
+        </div>
+        <footer class="mongle-footer" aria-label="몽글몽글 디저트 하단 정보">
+          <p class="mongle-footer-row"><span>이용약관</span><span>개인정보처리방침</span><span>이메일무단수집거부</span></p>
+          <p class="mongle-footer-row"><span>상호명: 몽글몽글 디저트</span><span>주소: 부산 광안리</span></p>
+          <p>Copyright © 2026 MONGLE MONGLE DESSERT. All Rights Reserved.</p>
+        </footer>
+      </article>
+
+    </section>
+
+  </main>
+</body>
+</html>
+  

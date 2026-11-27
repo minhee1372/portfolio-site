@@ -1,0 +1,510 @@
+/* 피그마 시안 적용 시 공통 색상, 크기, 여백부터 변경하세요. */
+:root {
+  --background: #ffffff;
+  --surface: #f4f4f2;
+  --text: #202020;
+  --muted: #656565;
+  --border: #dededb;
+  --content-width: 1120px;
+  --header-height: 80px;
+  --section-space: 112px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-height); }
+body { margin: 0; background: var(--background); color: var(--text); font-family: Arial, "Malgun Gothic", sans-serif; line-height: 1.7; word-break: keep-all; overflow-wrap: break-word; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--text); outline-offset: 5px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: clamp(44px, 7vw, 84px); letter-spacing: -0.055em; margin-bottom: 28px; }
+h2 { font-size: clamp(32px, 4vw, 48px); letter-spacing: -0.035em; margin-bottom: 28px; }
+h3 { font-size: 21px; margin-bottom: 14px; }
+.container { width: min(var(--content-width), calc(100% - 48px)); margin-inline: auto; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 22px; color: var(--muted); }
+.section { padding-block: var(--section-space); border-bottom: 1px solid var(--border); }
+.skip-link { position: fixed; left: 16px; top: -100px; z-index: 20; background: var(--text); color: white; padding: 12px 20px; }
+.skip-link:focus { top: 12px; }
+
+/* 공통 헤더 및 섹션 이동 */
+.site-header { position: sticky; top: 0; z-index: 10; min-height: var(--header-height); padding: 18px 32px; background: var(--background); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.wordmark { font-size: 15px; font-weight: 800; letter-spacing: 0.07em; }
+nav { display: flex; gap: 24px; flex-wrap: wrap; }
+nav a { font-size: 13px; color: var(--muted); text-underline-offset: 7px; }
+nav a:hover, nav a[aria-current="location"] { color: var(--text); text-decoration: underline; }
+
+/* Cover */
+.cover {
+  position: relative;
+  min-height: max(480px, calc(100svh - var(--header-height)));
+  display: grid;
+  place-items: center;
+  padding: 112px 32px;
+  background: #fff;
+  color: #111;
+}
+.cover-edition {
+  position: absolute;
+  top: 40px;
+  right: 48px;
+  font-size: clamp(12px, 1.25vw, 18px);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+}
+.cover-heading { width: 100%; text-align: center; }
+.cover h1 {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(28px, 7.8vw, 144px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.cover-byline {
+  margin-top: clamp(20px, 2.5vw, 36px);
+  font-size: clamp(14px, 1.65vw, 24px);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+/* Reuse the portrait and skill artwork from the current profile design. */
+#about .about-desktop-skills { display: flex; align-items: center; gap: 10px; height: 48px; }
+#about .about-skills-image { display: none; }
+#about .about-skill { display: block; flex: 0 0 46px; height: 48px; background: url('./프로필.png') no-repeat; background-size: 1440px 1024px; }
+#about .about-skill-photoshop { background-position: -600px -597px; }
+#about .about-skill-illustrator { background-position: -656px -597px; }
+#about .about-skill-figma { flex-basis: 32px; background-position: -713px -597px; }
+#about .about-skill-jquery { flex-basis: 44px; background-position: -753px -597px; }
+#about .about-email-icon { display: none; }
+@media (min-width: 761px) {
+  #about.section {
+    /* The anchor already clears the fixed header via html scroll-padding-top. */
+    min-height: calc(100vh - var(--header-height));
+    min-height: calc(100dvh - var(--header-height));
+    padding: 152px 0 80px;
+    color: #000;
+  }
+  #about > .container {
+    width: calc(100% - 212px);
+    max-width: 1228px;
+    display: grid;
+    grid-template-columns: 399px minmax(0, 1fr);
+    column-gap: 97px;
+    align-content: start;
+    align-items: start;
+  }
+  #about > .container > .eyebrow { display: none; }
+  #about #about-title {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  #about .container .about-grid { display: contents; }
+  /* Current 1440 x 1024 composite: portrait bounds x=106..505, y=282..660.
+     Clip only this image window, keeping the full portrait and excluding text. */
+  #about .container .about-photo { grid-column: 1; grid-row: 1 / 3; width: 399px; height: auto; margin-top: 40px; aspect-ratio: 399 / 378; align-self: start; }
+  #about .container .about-photo img { display: block; width: 360.902256%; height: auto; left: -26.566416%; top: -74.603175%; }
+  #about .container .about-content { grid-column: 2; grid-row: 1; }
+  #about .about-intro h3 { font-size: 32px; line-height: 40px; font-weight: 700; margin: 0; }
+  #about .container .about-description {
+    max-width: none; margin-top: 8px; font-size: 20px;
+    line-height: 29px; font-weight: 700; letter-spacing: -0.035em;
+  }
+  #about .container .about-details { grid-column: 2; grid-row: 2; margin-top: -4px; gap: 20px; min-width: 0; }
+  #about .about-detail { font-size: 24px; line-height: 39px; font-weight: 700; letter-spacing: -0.025em; }
+  #about .about-detail:first-child { font-size: 20px; line-height: 28px; letter-spacing: 0; }
+  #about .container .about-detail h3 { font-size: 40px; line-height: 48px; margin-bottom: 8px; letter-spacing: 0; }
+  #about #about-skills-title { text-transform: none; }
+  #about .container #about-contact-title { margin-bottom: 0; }
+  #about .about-skills-image { display: none; }
+  #about .about-email { position: relative; display: inline-flex; align-items: center; gap: 8px; }
+  #about .about-email-icon { display: block; position: absolute; right: calc(100% + 8px); width: 34px; height: 28px; }
+  #about .about-detail a { overflow-wrap: anywhere; }
+}
+@media (min-width: 761px) and (max-width: 1199px) {
+  #about > .container { width: calc(100% - 80px); grid-template-columns: minmax(240px, 34%) minmax(0, 1fr); column-gap: 40px; }
+  #about .container .about-photo { width: 100%; height: auto; }
+  #about .about-description br { display: none; }
+}
+
+/* About Me */
+.about-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 64px; align-items: center; }
+.portrait { aspect-ratio: 1; }
+/* About Me 전용 배치: 공통 타이포그래피와 다른 섹션에는 영향을 주지 않습니다. */
+#about { background: #fff; }
+#about .about-grid {
+  grid-template-columns: minmax(0, 394px) minmax(0, 1fr);
+  gap: clamp(40px, 5.4vw, 78px);
+  align-items: center;
+  margin-top: 48px;
+  padding-left: 22px;
+}
+#about .about-photo {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 399 / 378;
+  background: #fff;
+  transform: scale(0.9);
+  transform-origin: center;
+}
+#about .about-photo img {
+  position: absolute;
+  width: 360.902256%;
+  max-width: none;
+  height: auto;
+  left: -26.566416%;
+  top: -74.603175%;
+}
+#about .about-content { min-width: 0; }
+#about .about-description { margin-top: 32px; max-width: 560px; }
+#about .about-paragraph { display: block; }
+#about .about-paragraph + .about-paragraph { margin-top: 12px; }
+@media (min-width: 1200px) {
+  /* Replace the two blank lines with 12px gaps, retaining the details' position. */
+  #about .about-description { padding-bottom: 34px; }
+}
+#about .about-details { display: grid; gap: 28px; margin-top: 92px; }
+#about .about-detail h3 { margin-bottom: 12px; }
+#about .about-skills-image { position: relative; overflow: hidden; width: 193px; height: 48px; }
+#about .about-skills-image img { position: absolute; width: 1440px; max-width: none; height: 1024px; left: -62px; top: -804px; }
+#about .about-detail a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) {
+  #about .about-grid { grid-template-columns: 1fr; gap: 36px; margin-top: 32px; padding-left: 0; }
+  #about .about-photo { max-width: 394px; }
+  #about .about-description br { display: none; }
+  #about .about-details { margin-top: 36px; }
+}
+
+/* Embedded dessert project: desktop only; portfolio navigation keeps its font. */
+.mongle-project { display: none; }
+@media (min-width: 761px) {
+  @font-face {
+    font-family: 'Waguri';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2403@1.0/WAGURITTF.woff2') format('woff2');
+    font-weight: normal;
+    font-display: swap;
+  }
+  #projects > .container > .projects-preview { display: none; }
+  #projects .mongle-project { display: block; width: 100%; margin-top: 0; color: #080706; }
+  #projects .mongle-header { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; min-height: 112px; padding: 24px 4%; background: #feeed9; }
+  @font-face {
+    font-family: 'Cafe24Dongdong';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.1/Cafe24Dongdong.woff') format('woff');
+    font-weight: normal;
+    font-display: swap;
+  }
+  #projects .mongle-logo { font-family: 'Cafe24Dongdong', sans-serif; font-size: clamp(26px, 2.5vw, 40px); font-weight: normal; }
+  #projects .mongle-nav { position: absolute; left: 50%; transform: translateX(-50%); display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: clamp(24px, 4vw, 64px); white-space: nowrap; }
+  /* Keep the logo at its original height when a narrow desktop needs two rows. */
+  @media (max-width: 1100px) {
+    #projects .mongle-header { min-height: 176px; padding-top: 24px; padding-bottom: 88px; }
+    #projects .mongle-nav { top: 112px; }
+  }
+  #projects .mongle-nav button { padding: 0; border: 0; background: transparent; color: inherit; opacity: 1; font: 700 clamp(20px, 1.8vw, 28px)/1.4 Arial, "Malgun Gothic", sans-serif; }
+  #projects .mongle-header { z-index: 1; }
+  #projects .mongle-nav { z-index: 3; }
+  #projects .mongle-nav-trigger { cursor: pointer; }
+  #projects .mongle-dropdown {
+    opacity: 0; visibility: hidden; pointer-events: none;
+    /* Reveal downward from the header; retain the hover bridge above the panel. */
+    clip-path: inset(-80px -24px 100% -24px);
+    transition: clip-path 0.3s ease, opacity 0.3s ease, visibility 0s linear 0.3s;
+    position: absolute; top: 100%; left: 0; right: 0;
+    height: clamp(200px, 28vh, 320px); z-index: 2;
+    background: #feeed9; border-top: 1px solid #decdcd;
+    box-shadow: 0 10px 18px rgb(80 50 40 / 10%);
+  }
+  /* Match the three Korean top labels (3, 2, 3 em) and their existing gap. */
+  #projects .mongle-dropdown {
+    display: grid;
+    grid-template-columns: 3em 2em 3em;
+    justify-content: center;
+    align-content: start;
+    column-gap: clamp(24px, 4vw, 64px);
+    padding-top: 28px;
+    font: 700 clamp(20px, 1.8vw, 28px)/1.4 Arial, "Malgun Gothic", sans-serif;
+  }
+  #projects .mongle-submenu-label { font-size: 80%; text-align: center; white-space: nowrap; }
+  /* Measured trigger centers keep labels aligned across fonts and desktop widths. */
+  #projects .mongle-dropdown.is-aligned .mongle-submenu-label {
+    position: absolute;
+    top: 28px;
+    left: var(--submenu-center);
+    width: max-content;
+    transform: translateX(-50%);
+  }
+  /* Transparent bridge across the header's bottom padding prevents hover gaps. */
+  #projects .mongle-dropdown::before {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 80px;
+  }
+  #projects .mongle-header.is-dropdown-open > .mongle-dropdown { opacity: 1; visibility: visible; pointer-events: auto; clip-path: inset(-80px -24px -24px -24px); transition-delay: 0s; }
+  #projects .mongle-nav-trigger:focus-visible { outline: 2px solid #79513c; outline-offset: 4px; }
+  #projects .mongle-hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 3vw, 56px); padding: clamp(48px, 5vw, 80px) 4%; background: #decdcd; }
+  /* Show only the original food area (x20/y420, 970 x 400).
+     The upper-right cutout excludes the artwork's text; the logo is outside this area. */
+  #projects .mongle-foods { width: 100%; aspect-ratio: 970 / 400; background: #decdcd url('./메인배너.png') no-repeat 4.255319% 67.307692% / 148.453608% 256%; background-blend-mode: darken; clip-path: polygon(0 0, 92% 0, 92% 52%, 100% 52%, 100% 100%, 0 100%); }
+  #projects #mongle-title { min-width: 0; margin: 0; font: normal clamp(28px, 3vw, 56px)/1.45 'Waguri', sans-serif; letter-spacing: -0.035em; overflow-wrap: anywhere; }
+}
+
+/* Signature menu: normal document flow, desktop only with its parent project.
+   The existing reference supplies only the three photo windows (320 x 290). */
+@media (min-width: 761px) {
+  #projects .mongle-signature { padding: 64px 24px; background: #fff; color: #000; font-family: Arial, "Malgun Gothic", sans-serif; text-align: center; }
+  #projects #signature-title { margin: 0; font-size: clamp(40px, 4.4444vw, 64px); line-height: 1.2; font-weight: 700; letter-spacing: 0; }
+  #projects .signature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(960px, 100%); margin: 64px auto 0; align-items: start; }
+  #projects .signature-item { min-width: 0; }
+  #projects .signature-photo { width: 100%; aspect-ratio: 320 / 290; background-image: url('./시그니처 메뉴.png'); background-repeat: no-repeat; background-size: 450% 353.103448%; background-color: #fff; background-blend-mode: multiply; }
+  #projects .signature-chestnut { background-position: 20.535714% 64.032698%; }
+  #projects .signature-tart { background-position: 49.107143% 64.032698%; }
+  #projects .signature-scone { background-position: 79.464286% 64.032698%; }
+  #projects .signature-item h4 { margin: 14px 0 12px; font-size: 20px; line-height: 1.4; font-weight: 700; }
+  #projects .signature-item p {
+    width: calc(100% - 16px);
+    max-width: 304px;
+    margin: 0 auto;
+    text-align: center;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: normal;
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+  }
+  /* Caption widths follow the reference's two-line word groups.
+     Keep the photo grid and product headings in their original positions. */
+  #projects .signature-item:nth-child(2) p { max-width: 200px; }
+  #projects .signature-item:nth-child(3) p { max-width: 216px; }
+}
+
+/* Dessert sections follow the document's natural scroll and content height. */
+@media (min-width: 761px) {
+  #projects .mongle-page-hero { background: #decdcd; }
+  #projects .mongle-brand {
+    display: grid;
+    grid-template-columns: minmax(0, 560fr) minmax(0, 779fr);
+    grid-template-rows: auto 1fr;
+    align-items: center;
+    row-gap: 24px;
+    column-gap: 36px;
+    padding: 64px 2.8%;
+    background: #fff;
+    color: #000;
+    font-family: Arial, "Malgun Gothic", sans-serif;
+  }
+  #projects #mongle-brand-heading {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin: 0;
+    text-align: center;
+    font-size: clamp(40px, 4.4444vw, 64px);
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  #projects .mongle-brand-photo {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: center;
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  #projects .mongle-brand-copy {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+    min-width: 0;
+  }
+  #projects #mongle-brand-title { margin: 0 0 20px; font-size: clamp(28px, 2.78vw, 40px); line-height: 1.2; font-weight: 700; }
+  #projects .mongle-brand-copy p { margin: 0; font-size: clamp(16px, 1.67vw, 24px); line-height: 1.25; font-weight: 700; }
+  #projects .mongle-brand-copy p + p { margin-top: 16px; }
+}
+
+/* Menu introduction: photo windows reuse the supplied 1440 x 1024 design. */
+@media (min-width: 761px) {
+  #projects .mongle-menu {
+    /* Reserve the unchanged title/top inset, captions and compact row gaps.
+       Both photo windows scale uniformly with the usable full-page height. */
+    --menu-available-height: var(--mongle-page-height, calc(100dvh - var(--header-height) - 112px));
+    --dessert-caption-space: 56px;
+    --dessert-photo-height: clamp(48px, calc((var(--menu-available-height) - 245px - var(--dessert-caption-space)) / 2), 150px);
+    --coffee-photo-height: clamp(64px, calc((var(--menu-available-height) - 285px) / 2), 200px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px 40px;
+    align-content: start;
+    padding: 64px 40px 24px;
+    background: #fff5e8;
+    color: #000;
+  }
+  #projects .mongle-menu h3 { margin: 0; font: 700 64px/1.2 Arial, "Malgun Gothic", sans-serif; text-align: center; }
+  #projects .mongle-menu-desserts,
+  #projects .mongle-menu-coffee { grid-column: 1; }
+  #projects .mongle-dessert-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    /* Preserve the former four column widths; add 24px to each of three gaps. */
+    width: calc(min((100% - 40px) * 8 / 11, 100% - 250px) + 72px);
+    column-gap: 32px;
+    row-gap: 24px;
+    margin: 24px auto 0;
+  }
+  #projects .mongle-coffee-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; width: min(100%, 400px); margin: 24px auto 0; }
+  #projects .mongle-coffee-grid .mongle-menu-item { display: flex; flex-direction: column; align-items: center; }
+  #projects .mongle-coffee-grid .mongle-menu-item:last-child { order: -1; }
+  #projects .mongle-coffee-grid .mongle-menu-item h4 { order: 1; margin: 8px 0 0; }
+  #projects .mongle-menu-item { min-width: 0; text-align: center; }
+  #projects .mongle-menu-item h4 { margin: 0 0 8px; font: 700 20px/28px Arial, "Malgun Gothic", sans-serif; min-height: 28px; }
+  #projects .mongle-menu-photo {
+    width: 100%; max-width: calc(var(--dessert-photo-height) * 4 / 3); aspect-ratio: 240 / 180; margin-inline: auto;
+    background-image: url('./메뉴소개.png');
+    background-repeat: no-repeat;
+    background-size: 600% 568.888889%;
+    background-position: var(--photo-x) var(--photo-y);
+  }
+  #projects .mongle-menu-coffee .mongle-menu-photo {
+    width: min(100%, calc(var(--coffee-photo-height) * 3 / 4));
+    max-width: none;
+    flex-shrink: 0;
+    aspect-ratio: 180 / 240;
+    /* Only the cup: 150 x 200 source pixels, excluding the baked-in text. */
+    background-size: 960% 512%;
+    background-position: var(--coffee-x) 95.873786%;
+  }
+  #projects .mongle-coffee-grid .mongle-menu-item:first-child { --coffee-x: 56.279070%; }
+  #projects .mongle-coffee-grid .mongle-menu-item:last-child { --coffee-x: 43.488372%; }
+  /* Each card owns its caption and image rows; no implicit subgrid tracks. */
+  #projects .mongle-dessert-grid .mongle-menu-item {
+    display: grid;
+    grid-template-rows: minmax(calc(var(--dessert-caption-space) / 2), auto) auto;
+    row-gap: 12px;
+    align-content: start;
+    justify-items: center;
+  }
+  #projects .mongle-dessert-grid .mongle-menu-item h4 {
+    width: 100%;
+    margin: 0;
+    align-self: end;
+    text-align: center;
+  }
+  #projects .mongle-dessert-grid .mongle-menu-photo {
+    align-self: start;
+    background-position: var(--dessert-x) var(--dessert-y);
+  }
+  /* Current 1440 x 1024 artwork: photo-only windows, without its headings. */
+  #projects .mongle-dessert-grid .mongle-menu-item:nth-child(4n + 1) { --dessert-x: 20%; }
+  #projects .mongle-dessert-grid .mongle-menu-item:nth-child(4n + 2) { --dessert-x: 41.666667%; }
+  #projects .mongle-dessert-grid .mongle-menu-item:nth-child(4n + 3) { --dessert-x: 60.833333%; }
+  #projects .mongle-dessert-grid .mongle-menu-item:nth-child(4n + 4) { --dessert-x: 79.166667%; }
+  #projects .mongle-dessert-grid .mongle-menu-item:nth-child(-n + 4) { --dessert-y: 37.322275%; }
+  #projects .mongle-dessert-grid .mongle-menu-item:nth-child(n + 5) { --dessert-y: 63.981043%; }
+  #projects a.mongle-submenu-label:hover { text-decoration: underline; text-underline-offset: 5px; }
+  #projects .mongle-menu:focus { outline: none; }
+  @media (max-width: 1199px) {
+    /* Allow two caption lines without reducing the existing menu-name font. */
+    #projects .mongle-menu { --dessert-caption-space: 112px; }
+  }
+}
+
+/* Enlarge the event within its white margins, keeping all content visible. */
+@media (min-width: 761px) {
+  #projects .mongle-event {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #fff;
+  }
+  #projects .mongle-event-art {
+    display: block;
+    position: relative;
+    /* Base size fits below both headers; scaling uses only the PNG's blank edges. */
+    width: min(100%, 1440px, calc(var(--mongle-page-height, calc(100dvh - var(--header-height) - 112px)) * 1440 / 1024));
+    height: auto;
+    margin-inline: auto;
+    /* Move the whole group together, retaining clearance on short screens. */
+    transform: translateY(max(-30px, -10%)) scale(1.18);
+    transform-origin: center;
+  }
+  #projects .mongle-event-art img { display: block; width: 100%; height: auto; }
+  /* Keep text at its existing scale; leave room for the enlarged product photos. */
+  #projects .mongle-event-body {
+    clip-path: inset(63.4765625% 0 0);
+    transform: translateY(2.34375%);
+  }
+  #projects .mongle-event-products {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(30.2734375% 33.333333% 37.5%);
+    transform: scale(1.2);
+    transform-origin: 50% 46.875%;
+  }
+  #projects .mongle-event-heading {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 0 74.609375%);
+    transform: translateY(2.34375%);
+  }
+  #projects .mongle-brand:focus { outline: none; }
+  #projects .mongle-event:focus { outline: none; }
+}
+
+/* Desktop full-page flow: retain natural content height on shorter screens. */
+@media (min-width: 761px) {
+  #projects .mongle-header { position: sticky; top: var(--header-height); }
+  #projects .mongle-page {
+    min-height: var(--mongle-page-height, calc(100dvh - var(--header-height) - 112px));
+    scroll-margin-top: var(--mongle-header-height, 112px);
+  }
+  #projects .mongle-hero {
+    min-height: var(--mongle-page-height, calc(100dvh - var(--header-height) - 112px));
+  }
+}
+
+/* Keep inactive dessert screens out of layout, including grid sections. */
+#projects .mongle-page[hidden] { display: none; }
+#projects #mongle-home:focus { outline: none; }
+
+/* Projects */
+#projects { padding-block: 0; }
+#projects .projects-preview { display: block; width: 100%; max-width: 1440px; height: auto; margin: 0 auto; }
+
+/* Dessert footer: HTML text matching the supplied Figma background. */
+@media (min-width: 761px) {
+  #projects .mongle-footer {
+    padding: 28px 24px;
+    background: #fff;
+    color: #000;
+    font: 700 16px/1.5 Arial, "Malgun Gothic", sans-serif;
+    text-align: center;
+  }
+  #projects .mongle-footer p { margin: 0; }
+  #projects .mongle-footer p + p { margin-top: 6px; }
+  #projects .mongle-footer-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    column-gap: 12px;
+    row-gap: 4px;
+  }
+}
+
+/* 푸터 */
+.site-footer { padding-block: 24px; color: var(--muted); font-size: 12px; }
+
+@media (max-width: 760px) {
+  :root { --section-space: 72px; --header-height: 118px; }
+  .site-header { align-items: flex-start; flex-direction: column; gap: 12px; padding: 16px 24px; }
+  nav { gap: 8px 18px; }
+  nav a { font-size: 12px; }
+  .about-grid, .project-grid { grid-template-columns: 1fr; gap: 36px; }
+  .portrait { max-width: 360px; width: 100%; }
+  .cover { min-height: max(400px, calc(100svh - var(--header-height))); padding: 88px 24px; }
+  .cover-edition { top: 28px; right: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
